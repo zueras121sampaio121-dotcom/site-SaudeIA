@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquiCare IA — Saúde, Higiene e Equidade Algorítmica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #FAF7F2;
+      --bg-secondary: #F2ECE1;
+      --bg-card: #FFFFFF;
+      --text-primary: #181B1A;
+      --text-secondary: #4B5350;
+      --text-muted: #717A76;
+      --accent-teal: #0F5247;
+      --accent-teal-hover: #0B3E35;
+      --accent-teal-soft: #E3F0ED;
+      --accent-terracotta: #B84A27;
+      --accent-terracotta-soft: #FBEAE4;
+      --accent-amber: #9A6700;
+      --accent-amber-soft: #FEF4DC;
+      --border-subtle: #E2DBD0;
+      --border-strong: #C9BFB0;
+      --shadow-sm: 0 2px 8px rgba(24, 27, 26, 0.05);
+      --shadow-md: 0 10px 28px rgba(24, 27, 26, 0.08);
+      --shadow-lg: 0 20px 48px rgba(24, 27, 26, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-teal);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-teal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-teal);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-terracotta {
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-terracotta:hover {
+      background: #9B3C1E;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3.5rem 0 4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 5rem 0 5.5rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.45rem);
+      line-height: 1.12;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-terracotta);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .quick-demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Hero Diagnostic Card */
+    .audit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .audit-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .audit-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .bar-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .fitzpatrick-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.4rem;
+      margin-top: 1.35rem;
+    }
+
+    .tone-swatch {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tone-box {
+      height: 30px;
+      border-radius: 6px;
+      margin-bottom: 0.3rem;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Interactive Evidence Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .tab-panel.active {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .impact-box {
+      background: var(--accent-terracotta-soft);
+      border-left: 4px solid var(--accent-terracotta);
+      padding: 1.35rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* Cards Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 860px) {
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
+    }
+
+    /* Two-Column Glossary & References */
+    .glossary-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .glossary-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      padding: 1.4rem 1.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .glossary-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .glossary-row {
+        grid-template-columns: 34% 66%;
+        gap: 2rem;
+        align-items: baseline;
+      }
+    }
+
+    .glossary-term {
+      font-weight: 700;
+      color: var(--accent-teal);
+      font-size: 1rem;
+    }
+
+    .glossary-source {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      margin-top: 0.25rem;
+    }
+
+    .glossary-def {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Institutional Footer */
+    .footer {
+      background: #141A18;
+      color: #E7E3DC;
+      padding: 4rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+
+    .footer h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer p, .footer li {
+      font-size: 0.9rem;
+      color: #B9C0BC;
+    }
+
+    .ufma-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      color: #8CE0CE;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid rgba(140, 224, 206, 0.28);
+      transition: background 0.2s;
+    }
+
+    .ufma-link:hover {
+      background: rgba(140, 224, 206, 0.16);
+    }
+
+    .team-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .team-list li::before {
+      content: "• ";
+      color: #8CE0CE;
+      font-weight: bold;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: #8C9691;
+    }
+
+    /* Authentication Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 24, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      margin: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-secondary);
+      padding: 0.3rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-switch-btn {
+      padding: 0.55rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .auth-switch-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .role-option {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .role-option.selected {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+
+    .role-option strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .role-option span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px var(--accent-teal-soft);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 0.65rem;
+    }
+
+    .alert-msg {
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert-msg.error {
+      display: block;
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      border: 1px solid rgba(184, 74, 39, 0.3);
+    }
+
+    /* RBAC Dashboards */
+    .dashboard-view {
+      display: none;
+      min-height: calc(100vh - 72px);
+      padding: 2.5rem 0 4rem;
+    }
+
+    .dashboard-view.active {
+      display: block;
+    }
+
+    .dash-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 920px) {
+      .dash-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      accent-color: var(--accent-teal);
+      width: 17px;
+      height: 17px;
+    }
+
+    .triage-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber-soft);
+      border-left: 4px solid var(--accent-amber);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* Doctor Clinical Table */
+    .clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    .clinical-table th, .clinical-table td {
+      text-align: left;
+      padding: 0.8rem 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .clinical-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .badge-bias {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+    }
+
+    .badge-ok {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" onclick="returnToLanding()">
+        <span class="brand-badge">E</span>
+        <span>EquiCare IA</span>
+      </a>
+
+      <nav class="nav-links" id="publicNavLinks">
+        <a href="#problema">O Viés na Medicina</a>
+        <a href="#evidencias">Evidências Clínicas</a>
+        <a href="#higiene">Saúde &amp; Higiene</a>
+        <a href="#glossario">Glossário &amp; Fontes</a>
+      </nav>
+
+      <div class="nav-actions" id="guestActions">
+        <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Entrar</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Criar Conta</button>
+      </div>
+
+      <div class="nav-actions hidden" id="loggedActions">
+        <span id="navUserBadge" style="font-size:0.84rem; font-weight:600; color:var(--accent-teal);"></span>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PUBLIC LANDING PAGE -->
+  <main id="landingView">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Saúde, Higiene &amp; Justiça Algorítmica</span>
+          <h1>Quando a Inteligência Artificial na medicina não enxerga <em>todas as peles</em>.</h1>
+          <p class="hero-lead">
+            Sistemas de apoio ao diagnóstico treinados majoritariamente com bases de dados e fotografias de pacientes brancos subestimam a gravidade de doenças dermatológicas, cardiovasculares e infecciosas em pessoas negras.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="openAuthModal('register', 'paciente')">Sou Paciente — Autocuidado &amp; Triagem</button>
+            <button class="btn btn-terracotta" onclick="openAuthModal('register', 'medico')">Sou Médico(a) — Auditoria Clínica</button>
+          </div>
+          <div class="quick-demo-bar">
+            <strong>Acesso rápido para avaliação:</strong>
+            <button class="btn btn-outline btn-sm" onclick="demoLogin('paciente')">Painel Paciente (Demo)</button>
+            <button class="btn btn-outline btn-sm" onclick="demoLogin('medico')">Painel Médico CRM (Demo)</button>
+          </div>
+        </div>
+
+        <!-- Data Visualization Card -->
+        <aside class="audit-card" aria-label="Auditoria de representatividade em bases clínicas">
+          <div class="audit-card-header">
+            <strong style="font-size:0.95rem;">Representatividade em Datasets Médicos</strong>
+            <span class="audit-tag">Auditoria Clínica</span>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span>Peles Claras (Fitzpatrick I – III)</span>
+              <span style="color:var(--accent-teal);">~82% das imagens</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:82%; background:var(--accent-teal);"></div>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span>Peles Pardas (Fitzpatrick IV)</span>
+              <span style="color:var(--accent-amber);">~13% das imagens</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:13%; background:var(--accent-amber);"></div>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span>Peles Negras Retintas (Fitzpatrick V – VI)</span>
+              <span style="color:var(--accent-terracotta);">&lt; 5% das imagens</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:5%; background:var(--accent-terracotta);"></div>
+            </div>
+          </div>
+
+          <p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.8rem;">
+            Sem diversidade na base de treinamento, modelos de visão computacional falham ao reconhecer eritemas, cianose e lesões inflamatórias em pele rica em melanina.
+          </p>
+
+          <div class="fitzpatrick-strip" title="Escala de Fototipos de Fitzpatrick I a VI">
+            <div class="tone-swatch"><div class="tone-box" style="background:#F7DFC7;"></div>Tipo I</div>
+            <div class="tone-swatch"><div class="tone-box" style="background:#ECC29C;"></div>Tipo II</div>
+            <div class="tone-swatch"><div class="tone-box" style="background:#D39B6A;"></div>Tipo III</div>
+            <div class="tone-swatch"><div class="tone-box" style="background:#A66A3E;"></div>Tipo IV</div>
+            <div class="tone-swatch"><div class="tone-box" style="background:#6E3E22;"></div>Tipo V</div>
+            <div class="tone-swatch"><div class="tone-box" style="background:#3B2012;"></div>Tipo VI</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Clinical Evidence Interactive Section -->
+    <section class="section" id="evidencias">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Impacto Clínico Comprovado</div>
+          <h2 class="section-title">Como o racismo algorítmico atrasa diagnósticos e agrava quadros tratáveis</h2>
+          <p class="section-desc">
+            Explore três frentes críticas onde algoritmos sem calibração racial subestimam riscos clínicos em pacientes negros.
+          </p>
+        </div>
+
+        <div class="tabs-nav" role="tablist">
+          <button class="tab-btn active" onclick="switchEvidenceTab(0, this)">1. Dermatologia &amp; Infecções de Pele</button>
+          <button class="tab-btn" onclick="switchEvidenceTab(1, this)">2. Triagem Hospitalar &amp; Custos</button>
+          <button class="tab-btn" onclick="switchEvidenceTab(2, this)">3. Oximetria &amp; Sinais Vitais</button>
+        </div>
+
+        <div class="tab-panel active" id="evidence-0">
+          <div>
+            <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin-bottom:0.75rem;">Subdetecção de eritema, melanoma e dermatites</h3>
+            <p style="color:var(--text-secondary); margin-bottom:0.9rem;">
+              Livros-texto médicos e repositórios digitais históricos ilustram inflamações cutâneas quase exclusivamente pelo contraste avermelhado sobre pele clara. Em peles negras, sinais de infecção ou neoplasia assumem tonalidades violáceas, acinzentadas ou hipercrômicas.
+            </p>
+            <p style="color:var(--text-secondary);">
+              Quando uma IA de triagem dermatológica recebe a foto de uma lesão em pele preta ou parda, a taxa de falso-negativo sobe drasticamente, postergando biópsias e antibióticos.
+            </p>
+          </div>
+          <div class="impact-box">
+            <strong style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">Consequência Assistencial</strong>
+            <p style="font-size:0.92rem; color:var(--text-primary);">
+              Pacientes negros recebem diagnósticos de melanoma e infecções bacterianas graves em estágios mais avançados, reduzindo a janela de tratamento precoce.
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="evidence-1">
+          <div>
+            <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin-bottom:0.75rem;">Viés de proxy econômico na alocação de cuidados</h3>
+            <p style="color:var(--text-secondary); margin-bottom:0.9rem;">
+              Estudo publicado na revista <em>Science</em> (Obermeyer et al.) revelou que um algoritmo usado em milhões de pacientes nos EUA usava gastos históricos com saúde como indicador de gravidade clínica.
+            </p>
+            <p style="color:var(--text-secondary);">
+              Como a população negra enfrenta barreiras históricas de acesso ao sistema de saúde e gasta menos por consulta, o algoritmo atribuía pontuações de risco menores a pacientes negros muito mais doentes que pacientes brancos.
+            </p>
+          </div>
+          <div class="impact-box">
+            <strong style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">Consequência Assistencial</strong>
+            <p style="font-size:0.92rem; color:var(--text-primary);">
+              Menos da metade dos pacientes negros elegíveis eram encaminhados para programas prioritários de acompanhamento de doenças crônicas.
+            </p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="evidence-2">
+          <div>
+            <h3 style="font-family:var(--font-serif); font-size:1.45rem; margin-bottom:0.75rem;">Hipoxemia oculta em sensores ópticos</h3>
+            <p style="color:var(--text-secondary); margin-bottom:0.9rem;">
+              Oxímetros de pulso e sistemas automatizados de alerta respiratório calibrados em pele clara superestimam a saturação de oxigênio no sangue quando há maior concentração de melanina epidérmica.
+            </p>
+            <p style="color:var(--text-secondary);">
+              Isso faz com que quadros de insuficiência respiratória pareçam estáveis nos monitores automatizados, atrasando o suporte ventilatório.
+            </p>
+          </div>
+          <div class="impact-box">
+            <strong style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">Consequência Assistencial</strong>
+            <p style="font-size:0.92rem; color:var(--text-primary);">
+              A hipoxemia oculta ocorre até 3 vezes mais frequentemente em pacientes negros, elevando o risco de falência orgânica hospitalar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health & Preventive Hygiene Section -->
+    <section class="section section-alt" id="higiene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Prevenção &amp; Cuidado Integral</div>
+          <h2 class="section-title">Saúde, higiene preventiva e supervisão humana</h2>
+          <p class="section-desc">
+            Combater o viés tecnológico exige unir protocolos rigorosos de higiene preventiva, educação em saúde adaptada às características da pele negra e revisão médica obrigatória.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="info-card">
+            <div class="card-icon">01</div>
+            <h3>Higiene Cutânea &amp; Barreira Protetora</h3>
+            <p>
+              A pele negra possui maior perda transepidérmica de água em determinados ambientes e propensão à hiperpigmentação pós-inflamatória. A higienização suave, hidratação diária e proteção solar evitam fissuras e infecções secundárias.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">02</div>
+            <h3>Sinais de Alerta Sem Dependência de Rubor</h3>
+            <p>
+              Em protocolos de higiene e autocuidado, orientamos pacientes a observar calor local, edema (inchaço), dor à palpação, secreção ou alteração de textura — sinais que não dependem da vermelhidão clássica para indicar infecção.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">03</div>
+            <h3>IA como Apoio, Nunca como Sentença</h3>
+            <p>
+              Todo escore automatizado deve passar por auditoria clínica humana (Human-in-the-Loop). O médico valida a anamnese presencial e corrige subestimações geradas por modelos desbalanceados.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossary & Contextual References (Two-Column Layout) -->
+    <section class="section" id="glossario">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Base Conceitual e Científica</div>
+          <h2 class="section-title">Glossário e Referências Contextuais</h2>
+          <p class="section-desc">
+            Termos-chave e fontes acadêmicas que fundamentam a auditoria ética de algoritmos na área da saúde.
+          </p>
+        </div>
+
+        <div class="glossary-list">
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Racismo Algorítmico</span>
+              <span class="glossary-source">Ref.: UFMA / Prof. Dr. Tarcízio Silva &amp; literatura crítica</span>
+            </div>
+            <div class="glossary-def">
+              Fenômeno pelo qual sistemas computacionais e modelos de Inteligência Artificial reproduzem ou amplificam desigualdades raciais históricas, operando sob aparente neutralidade matemática ao penalizar ou invisibilizar populações negras.
+            </div>
+          </div>
+
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Viés de Amostragem (Dataset Bias)</span>
+              <span class="glossary-source">Ref.: Nature Medicine / Adamson &amp; Smith</span>
+            </div>
+            <div class="glossary-def">
+              Distorção estatística que ocorre quando os dados usados para treinar um modelo médico não representam a diversidade demográfica real da população atendida, gerando alta acurácia para grupos super-representados (brancos) e alta taxa de erro para grupos sub-representados (negros e indígenas).
+            </div>
+          </div>
+
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Escala de Fitzpatrick (Fototipos I a VI)</span>
+              <span class="glossary-source">Ref.: Dermatologia Clínica &amp; Visão Computacional</span>
+            </div>
+            <div class="glossary-def">
+              Classificação numérica que categoriza a resposta da pele humana à radiação ultravioleta e a concentração de melanina, variando do Tipo I (pele muito clara) ao Tipo VI (pele negra retinta). Usada para auditar lacunas em bancos de imagens dermatológicas.
+            </div>
+          </div>
+
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Viés de Proxy (Variável Substituta)</span>
+              <span class="glossary-source">Ref.: Obermeyer et al., Science (2019)</span>
+            </div>
+            <div class="glossary-def">
+              Uso de uma variável indireta (como gasto financeiro hospitalar) para prever uma necessidade clínica. Como pessoas negras enfrentam barreiras de acesso e gastam menos em saúde, o algoritmo conclui erroneamente que estão menos doentes.
+            </div>
+          </div>
+
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Human-in-the-Loop (Revisão Humana Clínica)</span>
+              <span class="glossary-source">Ref.: Governança Ética de IA em Saúde (OMS)</span>
+            </div>
+            <div class="glossary-def">
+              Princípio de segurança clínica que exige que toda sugestão, triagem ou escore produzido por IA seja obrigatoriamente interpretado, contextualizado e validado por um profissional de saúde habilitado antes de qualquer conduta terapêutica.
+            </div>
+          </div>
+
+          <div class="glossary-row">
+            <div>
+              <span class="glossary-term">Higiene Preventiva &amp; Autocuidado Equitativo</span>
+              <span class="glossary-source">Ref.: Atenção Primária à Saúde &amp; Equidade Racial</span>
+            </div>
+            <div class="glossary-def">
+              Conjunto de práticas diárias de higienização, proteção da integridade cutânea e monitoramento de sintomas adaptadas às especificidades fisiológicas da população negra, reduzindo infecções evitáveis e empoderando o paciente na consulta médica.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RBAC DASHBOARD 1: PATIENT VIEW -->
+  <section class="dashboard-view" id="patientDashboard">
+    <div class="container">
+      <div class="dash-banner">
+        <div>
+          <span class="audit-tag" style="margin-bottom:0.4rem; display:inline-block;">Perfil: Paciente • Autocuidado &amp; Prevenção</span>
+          <h2 style="font-family:var(--font-serif); font-size:1.75rem;" id="patientWelcome">Olá, Paciente</h2>
+          <p style="color:var(--text-secondary); font-size:0.95rem;" id="patientSubinfo">
+            Seu espaço educativo de higiene preventiva e preparação para consulta médica humanizada.
+          </p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="returnToLanding()">Voltar ao Portal Informativo</button>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Assisted Preventive Triage -->
+        <div class="panel-box">
+          <h3>Autoavaliação Preventiva de Pele e Higiene</h3>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.1rem;">
+            Responda aos sinais observados. Este guia educativo <strong>não substitui avaliação médica</strong> e destaca sinais que algoritmos visuais costumam ignorar em peles negras.
+          </p>
+
+          <div class="form-group">
+            <label for="symptomArea">Região ou queixa principal</label>
+            <select id="symptomArea" class="form-control">
+              <option value="lesao">Mancha, caroço ou ferida na pele</option>
+              <option value="respiratorio">Cansaço, falta de ar ou tontura</option>
+              <option value="higiene">Irritação, ressecamento ou foliculite após higiene/barbear</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Sinais físicos percebidos (marque os que se aplicam):</label>
+            <div class="checklist-item">
+              <input type="checkbox" id="sigCalor" />
+              <label for="sigCalor" style="margin:0; font-weight:400;">Aumento de temperatura (calor) ou inchaço no local</label>
+            </div>
+            <div class="checklist-item">
+              <input type="checkbox" id="sigCor" />
+              <label for="sigCor" style="margin:0; font-weight:400;">Escurecimento (hiperpigmentação), tom arroxeado ou acinzentado</label>
+            </div>
+            <div class="checklist-item">
+              <input type="checkbox" id="sigDor" />
+              <label for="sigDor" style="margin:0; font-weight:400;">Dor persistente, coceira intensa ou secreção</label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="runPatientGuidance()">Gerar Orientação Preventiva</button>
+
+          <div class="triage-result" id="patientGuidanceBox"></div>
+        </div>
+
+        <!-- Daily Hygiene Checklist -->
+        <div class="panel-box">
+          <h3>Rotina Diária de Higiene &amp; Proteção Cutânea</h3>
+          <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1rem;">
+            Acompanhe seus hábitos preventivos para manter a barreira cutânea íntegra e prevenir infecções:
+          </p>
+
+          <div class="checklist-item">
+            <input type="checkbox" checked />
+            <span><strong>Limpeza suave (Syndet / pH fisiológico):</strong> Evitar sabonetes muito alcalinos que ressecam e causam descamação acinzentada.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" checked />
+            <span><strong>Hidratação pós-banho (até 3 min):</strong> Aplicar hidratante com ceramidas ou ureia para preservar a barreira lipídica.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" />
+            <span><strong>Fotoproteção diária (FPS 30+):</strong> Previne manchas pós-inflamatórias e protege contra danos UV cumulativos.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" />
+            <span><strong>Higienização de lâminas e toalhas:</strong> Previne foliculite e pseudofoliculite da barba e couro cabeludo.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" />
+            <span><strong>Registro fotográfico em luz natural:</strong> Fotografe alterações de pele sob luz do dia para mostrar ao médico na consulta.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RBAC DASHBOARD 2: DOCTOR VIEW -->
+  <section class="dashboard-view" id="doctorDashboard">
+    <div class="container">
+      <div class="dash-banner" style="border-left: 5px solid var(--accent-terracotta);">
+        <div>
+          <span class="badge-bias" style="margin-bottom:0.4rem;">Perfil Clínico Verificado • Auditoria &amp; Revisão Humana</span>
+          <h2 style="font-family:var(--font-serif); font-size:1.75rem;" id="doctorWelcome">Dr(a). Profissional</h2>
+          <p style="color:var(--text-secondary); font-size:0.95rem;" id="doctorCreds">
+            CRM Validado • Protocolo de Mitigação de Viés Algorítmico Ativo
+          </p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="returnToLanding()">Voltar ao Portal Informativo</button>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Clinical Cases with Algorithmic Bias Alerts -->
+        <div class="panel-box">
+          <h3>Fila de Revisão Clínica (Human-in-the-Loop)</h3>
+          <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:0.8rem;">
+            Casos sinalizados onde o escore automatizado de IA apresentou baixa confiança ou risco de subestimação em pacientes negros.
+          </p>
+
+          <div style="overflow-x:auto;">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Paciente / Fototipo</th>
+                  <th>Escore IA</th>
+                  <th>Alerta de Viés</th>
+                  <th>Ação Médica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>M. S. Oliveira (47a)</strong><br>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Fitzpatrick VI • Lesão plantar</span>
+                  </td>
+                  <td>Baixo Risco (18%)</td>
+                  <td><span class="badge-bias">Subestimação de Contraste</span></td>
+                  <td><button class="btn btn-terracotta btn-sm" onclick="reviewCase(this, 'Solicitada dermatoscopia presencial e biópsia excisional. Escore de IA sobrescrito.')">Revisar</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>J. R. Santos (62a)</strong><br>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Fitzpatrick V • Dispneia + SpO2 94%</span>
+                  </td>
+                  <td>Estável (Verde)</td>
+                  <td><span class="badge-bias">Risco Hipoxemia Oculta</span></td>
+                  <td><button class="btn btn-terracotta btn-sm" onclick="reviewCase(this, 'Gasometria arterial solicitada e reclassificado para Prioridade Amarela.')">Revisar</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>A. C. Lima (34a)</strong><br>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Fitzpatrick V • Celulite infecciosa</span>
+                  </td>
+                  <td>Moderado (41%)</td>
+                  <td><span class="badge-bias">Eritema Não Detectado</span></td>
+                  <td><button class="btn btn-terracotta btn-sm" onclick="reviewCase(this, 'Confirmado edema e calor local; iniciada antibioticoterapia imediata.')">Revisar</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="doctorReviewFeedback" style="margin-top:1rem; padding:0.85rem; border-radius:var(--radius-sm); background:var(--accent-teal-soft); color:var(--accent-teal); font-size:0.86rem; font-weight:600; display:none;"></div>
+        </div>
+
+        <!-- Clinical Decision Support & Bias Mitigation Protocol -->
+        <div class="panel-box">
+          <h3>Checklist de Apoio ao Diagnóstico Equitativo</h3>
+          <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1rem;">
+            Diretrizes obrigatórias antes de aceitar uma triagem automatizada:
+          </p>
+
+          <div class="checklist-item">
+            <input type="checkbox" checked />
+            <span><strong>Sobrescrita Clínica:</strong> Desconsiderar escores de "baixo risco" quando houver dor, calor, edema ou história clínica incompatível.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" checked />
+            <span><strong>Avaliação de Mucosas e Leito Ungueal:</strong> Investigar palidez, cianose ou icterícia em conjuntiva, mucosa oral e palmas/plantas.</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" />
+            <span><strong>Calibração de Oximetria:</strong> Em pacientes Fitzpatrick V–VI com desconforto respiratório, confirmar oxigenação via gasometria se SpO2 limítrofe (92%–95%).</span>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" />
+            <span><strong>Notificação de Divergência:</strong> Registrar falsos-negativos do algoritmo para re-treinamento auditado da base institucional.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTIONAL FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Referência Institucional Principal</h4>
+          <p>
+            Projeto acadêmico sobre Saúde, Higiene Preventiva, Diagnósticos Assistidos por Inteligência Artificial e o enfrentamento ao Racismo Algorítmico na Medicina.
+          </p>
+          <a class="ufma-link" href="https://portalpadrao.ufma.br/site/noticias/racismo-algoritmico-e-os-impactos-sociais-professor-da-ufma-explica-os-desafios-no-combate-a-discriminacao-racial-na-era-da-inteligencia-artificial" target="_blank" rel="noopener noreferrer">
+            Artigo de Referência — Portal UFMA ↗
+          </a>
+        </div>
+
+        <div>
+          <h4>Equipe de Desenvolvimento</h4>
+          <ul class="team-list">
+            <li>Alexsandro do Carmo Sampaio</li>
+            <li>Antônio Carlos Franca de Oliveira Neto</li>
+            <li>Arthur Santos Pompilio de Abreu</li>
+            <li>Gabriel Isac Almeida Conceição</li>
+            <li>Kaique Nunes dos Santos</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Créditos de Tecnologia</h4>
+          <p>
+            Interface, arquitetura de controle de acesso baseado em perfil (RBAC) e curadoria textual desenvolvidos com o apoio de <strong>Inteligência Artificial</strong> aplicada à educação em saúde e engenharia de software.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EquiCare IA — Saúde, Higiene e Equidade Algorítmica.</span>
+        <span>Material educativo e demonstrativo • Revisão humana sempre indispensável.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTHENTICATION MODAL (LOGIN & SEGMENTED ONBOARDING) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Fechar janela">&times;</button>
+
+      <div class="auth-switcher">
+        <button type="button" class="auth-switch-btn active" id="tabLoginBtn" onclick="setAuthMode('login')">Entrar</button>
+        <button type="button" class="auth-switch-btn" id="tabRegisterBtn" onclick="setAuthMode('register')">Cadastrar-se</button>
+      </div>
+
+      <h3 id="authModalTitle" style="font-family:var(--font-serif); font-size:1.45rem; margin-bottom:0.35rem;">Acessar Plataforma</h3>
+      <p id="authModalSubtitle" style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+        Escolha seu perfil para acessar o painel personalizado.
+      </p>
+
+      <div id="authAlert" class="alert-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">E-mail institucional ou pessoal</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label for="loginRoleFallback">Perfil de acesso (caso não tenha cadastro prévio nesta sessão)</label>
+          <select id="loginRoleFallback" class="form-control">
+            <option value="paciente">Paciente (Autocuidado e Triagem)</option>
+            <option value="medico">Médico Formado (Auditoria Clínica CRM)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Entrar no Painel</button>
+      </form>
+
+      <!-- SEGMENTED ONBOARDING REGISTER FORM -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <label style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.45rem;">Selecione seu perfil de cadastro:</label>
+        <div class="role-cards">
+          <button type="button" class="role-option selected" id="roleCardPaciente" onclick="selectRegisterRole('paciente')">
+            <strong>Sou Paciente</strong>
+            <span>Cadastro rápido para autocuidado e higiene preventiva</span>
+          </button>
+          <button type="button" class="role-option" id="roleCardMedico" onclick="selectRegisterRole('medico')">
+            <strong>Sou Médico(a)</strong>
+            <span>Requer validação de CRM e especialidade clínica</span>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="regName">Nome completo</label>
+          <input type="text" id="regName" class="form-control" placeholder="Ex.: Maria Helena Souza" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">E-mail</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="nome@exemplo.com" required />
+        </div>
+
+        <!-- Patient-only simplified field -->
+        <div id="patientFields">
+          <div class="form-group">
+            <label for="regFototipo">Fototipo de pele (opcional — para dicas personalizadas de higiene)</label>
+            <select id="regFototipo" class="form-control">
+              <option value="Fototipo V/VI (Pele Negra)">Pele Negra (Fitzpatrick V – VI)</option>
+              <option value="Fototipo III/IV (Pele Parda)">Pele Parda (Fitzpatrick III – IV)</option>
+              <option value="Fototipo I/II (Pele Clara)">Pele Clara (Fitzpatrick I – II)</option>
+              <option value="Não informado">Prefiro não informar</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Doctor-only professional validation fields -->
+        <div id="doctorFields" class="hidden">
+          <div class="form-group">
+            <label>Registro Profissional (CRM obrigatório)</label>
+            <div class="form-row-2">
+              <select id="regCrmUf" class="form-control">
+                <option value="">UF</option>
+                <option value="BA">BA</option>
+                <option value="MA">MA</option>
+                <option value="SP">SP</option>
+                <option value="RJ">RJ</option>
+                <option value="MG">MG</option>
+                <option value="DF">DF</option>
+                <option value="PE">PE</option>
+                <option value="RS">RS</option>
+              </select>
+              <input type="text" id="regCrmNum" class="form-control" placeholder="Nº CRM (ex: 123456)" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regSpecialty">Especialidade Médica</label>
+            <select id="regSpecialty" class="form-control">
+              <option value="">Selecione a especialidade...</option>
+              <option value="Clínica Médica">Clínica Médica</option>
+              <option value="Dermatologia">Dermatologia</option>
+              <option value="Medicina de Família e Comunidade">Medicina de Família e Comunidade</option>
+              <option value="Infectologia">Infectologia</option>
+              <option value="Pediatria">Pediatria</option>
+              <option value="Cardiologia / Terapia Intensiva">Cardiologia / Terapia Intensiva</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Crie uma senha (mín. 6 caracteres)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="••••••" minlength="6" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="registerSubmitBtn" style="width:100%; margin-top:0.4rem;">
+          Concluir Cadastro de Paciente
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Application State
+    let selectedRegisterRole = 'paciente';
+    const registeredUsers = {};
+
+    // Evidence Tabs Switcher
+    function switchEvidenceTab(index, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('evidence-' + index).classList.add('active');
+    }
+
+    // Modal Controls
+    function openAuthModal(mode = 'login', preselectRole = null) {
+      document.getElementById('authModal').classList.add('open');
+      setAuthMode(mode);
+      if (preselectRole) {
+        selectRegisterRole(preselectRole);
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+      clearAuthAlert();
+    }
+
+    function setAuthMode(mode) {
+      clearAuthAlert();
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabLogin = document.getElementById('tabLoginBtn');
+      const tabRegister = document.getElementById('tabRegisterBtn');
+      const title = document.getElementById('authModalTitle');
+      const subtitle = document.getElementById('authModalSubtitle');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        title.textContent = 'Entrar na Plataforma';
+        subtitle.textContent = 'Acesse seu painel de autocuidado ou auditoria clínica.';
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabLogin.classList.remove('active');
+        tabRegister.classList.add('active');
+        title.textContent = 'Onboarding Segmentado';
+        subtitle.textContent = 'Fluxo adaptado para Pacientes ou Médicos Formados.';
+      }
+    }
+
+    function selectRegisterRole(role) {
+      selectedRegisterRole = role;
+      clearAuthAlert();
+      const cardPac = document.getElementById('roleCardPaciente');
+      const cardMed = document.getElementById('roleCardMedico');
+      const patFields = document.getElementById('patientFields');
+      const docFields = document.getElementById('doctorFields');
+      const submitBtn = document.getElementById('registerSubmitBtn');
+
+      if (role === 'paciente') {
+        cardPac.classList.add('selected');
+        cardMed.classList.remove('selected');
+        patFields.classList.remove('hidden');
+        docFields.classList.add('hidden');
+        submitBtn.textContent = 'Concluir Cadastro de Paciente';
+        submitBtn.className = 'btn btn-primary';
+      } else {
+        cardMed.classList.add('selected');
+        cardPac.classList.remove('selected');
+        docFields.classList.remove('hidden');
+        patFields.classList.add('hidden');
+        submitBtn.textContent = 'Validar CRM e Criar Conta Médica';
+        submitBtn.className = 'btn btn-terracotta';
+      }
+    }
+
+    function showAuthAlert(msg) {
+      const box = document.getElementById('authAlert');
+      box.textContent = msg;
+      box.className = 'alert-msg error';
+    }
+
+    function clearAuthAlert() {
+      const box = document.getElementById('authAlert');
+      box.className = 'alert-msg';
+      box.textContent = '';
+    }
+
+    // Registration Handler with Role Validation
+    function handleRegister(e) {
+      e.preventDefault();
+      clearAuthAlert();
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+
+      if (selectedRegisterRole === 'medico') {
+        const uf = document.getElementById('regCrmUf').value;
+        const crm = document.getElementById('regCrmNum').value.trim();
+        const specialty = document.getElementById('regSpecialty').value;
+
+        if (!uf || !/^\d{4,7}$/.test(crm)) {
+          showAuthAlert('Validação profissional obrigatória: selecione a UF e informe um número de CRM válido (4 a 7 dígitos).');
+          return;
+        }
+        if (!specialty) {
+          showAuthAlert('Selecione sua especialidade médica para liberar o painel clínico.');
+          return;
+        }
+
+        const user = {
+          name,
+          email,
+          role: 'medico',
+          crm: `CRM-${uf} ${crm}`,
+          specialty
+        };
+        registeredUsers[email] = user;
+        closeAuthModal();
+        activateRBACDashboard(user);
+      } else {
+        const fototipo = document.getElementById('regFototipo').value;
+        const user = {
+          name,
+          email,
+          role: 'paciente',
+          fototipo
+        };
+        registeredUsers[email] = user;
+        closeAuthModal();
+        activateRBACDashboard(user);
+      }
+    }
+
+    // Login Handler
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const fallbackRole = document.getElementById('loginRoleFallback').value;
+
+      if (registeredUsers[email]) {
+        closeAuthModal();
+        activateRBACDashboard(registeredUsers[email]);
+        return;
+      }
+
+      const nameFromEmail = email.split('@')[0].replace(/[._]/g, ' ');
+      const formattedName = nameFromEmail.replace(/\w/g, l => l.toUpperCase());
+
+      if (fallbackRole === 'medico') {
+        closeAuthModal();
+        activateRBACDashboard({
+          name: 'Dr(a). ' + formattedName,
+          email,
+          role: 'medico',
+          crm: 'CRM-BA 48291',
+          specialty: 'Clínica Médica & Auditoria IA'
+        });
+      } else {
+        closeAuthModal();
+        activateRBACDashboard({
+          name: formattedName,
+          email,
+          role: 'paciente',
+          fototipo: 'Fototipo V/VI (Pele Negra)'
+        });
+      }
+    }
+
+    // One-click Demo Login
+    function demoLogin(role) {
+      if (role === 'medico') {
+        activateRBACDashboard({
+          name: 'Dra. Dandara Vasconcelos',
+          email: 'dandara.med@equicare.org',
+          role: 'medico',
+          crm: 'CRM-MA 90412',
+          specialty: 'Dermatologia & Equidade em Saúde'
+        });
+      } else {
+        activateRBACDashboard({
+          name: 'Lucas Nascimento',
+          email: 'lucas.paciente@equicare.org',
+          role: 'paciente',
+          fototipo: 'Fototipo VI (Pele Negra)'
+        });
+      }
+    }
+
+    // RBAC View Controller
+    function activateRBACDashboard(user) {
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('publicNavLinks').classList.add('hidden');
+      document.getElementById('guestActions').classList.add('hidden');
+      document.getElementById('loggedActions').classList.remove('hidden');
+
+      const patDash = document.getElementById('patientDashboard');
+      const docDash = document.getElementById('doctorDashboard');
+      patDash.classList.remove('active');
+      docDash.classList.remove('active');
+
+      if (user.role === 'medico') {
+        document.getElementById('navUserBadge').textContent = `${user.name} (${user.crm})`;
+        document.getElementById('doctorWelcome').textContent = user.name;
+        document.getElementById('doctorCreds').textContent = `${user.crm} • Especialidade: ${user.specialty} • Revisão Humana Ativa`;
+        docDash.classList.add('active');
+      } else {
+        document.getElementById('navUserBadge').textContent = `${user.name} • Paciente`;
+        document.getElementById('patientWelcome').textContent = `Olá, ${user.name}`;
+        document.getElementById('patientSubinfo').textContent = `Perfil educativo: ${user.fototipo || 'Autocuidado Preventivo'} • Acompanhamento de saúde e higiene.`;
+        patDash.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToLanding() {
+      document.getElementById('patientDashboard').classList.remove('active');
+      document.getElementById('doctorDashboard').classList.remove('active');
+      document.getElementById('landingView').classList.remove('hidden');
+      document.getElementById('publicNavLinks').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutUser() {
+      document.getElementById('loggedActions').classList.add('hidden');
+      document.getElementById('guestActions').classList.remove('hidden');
+      returnToLanding();
+    }
+
+    // Patient Interactive Preventive Guidance
+    function runPatientGuidance() {
+      const area = document.getElementById('symptomArea').value;
+      const calor = document.getElementById('sigCalor').checked;
+      const cor = document.getElementById('sigCor').checked;
+      const dor = document.getElementById('sigDor').checked;
+      const box = document.getElementById('patientGuidanceBox');
+
+      let msg = '';
+      if (calor || dor || area === 'respiratorio') {
+        msg = '<strong>Atenção Prioritária Recomendada:</strong> Sinais como calor local, inchaço, dor ou falta de ar exigem avaliação médica presencial, mesmo que aplicativos automatizados não detectem vermelhidão na pele. Higienize a região suavemente com água e sabonete neutro, sem aplicar pomadas sem prescrição, e procure atendimento.';
+      } else if (cor) {
+        msg = '<strong>Observação Cutânea Importante:</strong> Alterações arroxeadas, acinzentadas ou manchas escuras podem indicar inflamação em peles negras. Fotografe o local em luz natural e agende consulta dermatológica ou na UBS.';
+      } else {
+        msg = '<strong>Manutenção Preventiva:</strong> Mantenha a higiene suave diária, hidratação cutânea logo após o banho e proteção solar. Caso surja dor, secreção ou aumento de volume, busque avaliação profissional.';
+      }
+
+      box.innerHTML = msg;
+      box.style.display = 'block';
+    }
+
+    // Doctor Case Review Action
+    function reviewCase(btn, summary) {
+      const row = btn.closest('tr');
+      const badgeCell = row.cells[2];
+      badgeCell.innerHTML = '<span class="badge-ok">Validado pelo Médico</span>';
+      btn.textContent = 'Concluído';
+      btn.disabled = true;
+      btn.className = 'btn btn-outline btn-sm';
+
+      const feedback = document.getElementById('doctorReviewFeedback');
+      feedback.textContent = 'Conduta registrada na auditoria clínica: ' + summary;
+      feedback.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
